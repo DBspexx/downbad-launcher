@@ -1,0 +1,63 @@
+{
+  "name": "downbad-launcher",
+  "version": "1.0.0",
+  "description": "DownBad DayZ Network — Desktop Launcher",
+  "main": "main.js",
+  "author": "DownBad DayZ Network",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0"
+  },
+  "build": {
+    "appId": "com.downbad.launcher",
+    "productName": "DownBad Launcher",
+    "copyright": "Copyright © 2026 DownBad DayZ Network",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DownBad Launcher",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "DBspexx",
+        "repo": "downbad-launcher",
+        "releaseType": "release"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "dayz-launcher.js",
+      "tray.js",
+      "splash.html",
+      "titlebar.html",
+      "assets/**/*"
+    ]
+  }
+}

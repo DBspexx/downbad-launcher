@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #888;
+  overflow: hidden;
+  -webkit-app-region: drag;
+}
+.logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.97); }
+}
+.title {
+  font-family: 'Bebas Neue', 'Segoe UI', sans-serif;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+.sub {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 32px;
+}
+.bar-track {
+  width: 200px;
+  height: 3px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 30%;
+  background: linear-gradient(90deg, #c62828, #e53935);
+  border-radius: 2px;
+  animation: load 1.5s ease-in-out infinite;
+}
+@keyframes load {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.version {
+  position: absolute;
+  bottom: 12px;
+  font-size: 10px;
+  color: #333;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+  <img class="logo" src="assets/icon-256.png" alt="DB">
+  <div class="title">DOWNBAD</div>
+  <div class="sub">DayZ Network</div>
+  <div class="bar-track"><div class="bar-fill"></div></div>
+  <div class="version">LOADING...</div>
+</body>
+</html>
